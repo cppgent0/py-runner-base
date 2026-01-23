@@ -1,8 +1,7 @@
 # TODO: normally this is imported using the published module
-# import module_name
 from falcon_logger import FalconLogger
 
-from src.py_runner_base.todo_module_name import TodoModuleName
+# TODO from src.py_runner_base.todo_module_name import TodoModuleName
 from tools.xplat_utils.os_specific import OsSpecific
 from ver.helpers import svc
 
@@ -22,7 +21,7 @@ class Helper:
     # @return None
     def init(self):
         svc.log = FalconLogger(mode='mock')
-        svc.mut = TodoModuleName()
+        # svc.mut = TodoModuleName()
 
     # --------------------
     ## terminate

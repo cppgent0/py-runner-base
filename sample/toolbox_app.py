@@ -1,9 +1,10 @@
+from .svc import svc
 from .task1 import Task1
 from .task2 import Task2
 from .task3 import Task3
 from .task4 import Task4
 from .task_runner import TaskRunner
-from .svc import svc
+
 
 # -------------------
 class ToolboxApp:
@@ -25,10 +26,11 @@ class ToolboxApp:
 
     # -------------------
     def run(self):
-        ok = self._runner.get_cli_info()
-        if not ok:
-            # svc.log.dbg('get_cli_info returned false')
-            svc.rc += 1
+        self._runner.get_cli_info()
+        if svc.rc != 0:
+            return
+        self._runner.check()
+        if svc.rc != 0:
             return
 
         self._runner.run_all()

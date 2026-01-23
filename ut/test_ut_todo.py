@@ -2,7 +2,7 @@ import unittest
 
 from falcon_logger import FalconLogger
 
-from src.py_runner_base.todo_module_name import TodoModuleName
+# TODO from src.py_runner_base.todo_module_name import TodoModuleName
 
 log = FalconLogger(mode='ut')
 log.set_format('none')
@@ -22,7 +22,7 @@ class TestTodo(unittest.TestCase):
     ## done once at start of each unit test in the suite
     def setUp(self):
         print('')
-        self.mut = TodoModuleName()
+        # TODO self.mut = TodoModuleName()
 
     # -------------------
     ## done once at end of each unit test in the suite
@@ -45,5 +45,5 @@ class TestTodo(unittest.TestCase):
         self.assertEqual('line1', log.ut_lines[0])
         self.assertEqual('line2', log.ut_lines[1])
 
-        self.assertTrue(self.mut.do_ut_true())
-        self.assertFalse(self.mut.do_ut_false())
+        # self.assertTrue(self.mut.do_ut_true())
+        # self.assertFalse(self.mut.do_ut_false())

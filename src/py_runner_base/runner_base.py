@@ -30,13 +30,33 @@ class RunnerBase(CmdMap):
 
     # -------------------
     def register(self, new_tasks):
-        if isinstance(new_tasks, tuple) or isinstance(new_tasks, list):
+        if isinstance(new_tasks, (tuple, list)):
             for clazz in new_tasks:
-                clazz().register(self)
+                self._register_task(clazz)
         elif inspect.isclass(new_tasks):
-            new_tasks().register(self)
+            self._register_task(new_tasks)
         else:
             raise TypeError(f'register expects a tuple or list or a single class, actual: {type(new_tasks)}')
+
+    # -------------------
+    def _register_task(self, clazz):
+        try:
+            inst = clazz()
+        except TypeError as excp:
+            svc.log.err(f'failed to instantiate class: {clazz.__name__}')
+            svc.log.exception(excp)
+            return
+
+        if not hasattr(inst, 'register'):
+            svc.log.err(f'task class is missing function register(): {inst.__class__.__name__}')
+            return
+
+        # It exists, but is it a function?
+        if not callable(inst.register):
+            svc.log.err(f'task class register() is not callable: {inst.__class__.__name__}')
+            return
+
+        inst.register(self)
 
     # -------------------
     def run_all(self):
@@ -161,7 +181,7 @@ class RunnerBase(CmdMap):
         return ok
 
     # -------------------
-    def handle_unknown_arg(self, arg):
+    def handle_unknown_arg(self, _arg):
         # default, just ignore it
         return False
 
@@ -170,3 +190,7 @@ class RunnerBase(CmdMap):
         svc.log.line(f'py-runner-base: v{Constants.version}')
         svc.log.line('Choose one of these:')
         self.print_help(prefix='        ')
+
+    # -------------------
+    def nothing_chosen(self):
+        return not self.cmds

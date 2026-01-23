@@ -19,6 +19,13 @@ class TaskRunner(RunnerBase):
         self._args.append(arg)
         return True
 
+    # -------------------
+    def check(self):
+        if self.nothing_chosen():
+            svc.rc += 1
+            svc.log.warn('no command chosen, nothing to do')
+            self.report_err_msg()
+
 # # -------------------
 # def get_cli_info(self):  # pylint: disable=too-many-branches, too-many-statements
 #

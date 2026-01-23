@@ -1,5 +1,5 @@
 # -------------------
-class SingletonServices:
+class SingletonServices:  # pylint: disable=too-few-public-methods
     whoami = 'runner_base'
 
     ## return code
