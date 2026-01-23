@@ -1,4 +1,4 @@
-from src.py_runner_base.svc import svc
+from .svc import svc
 
 
 # --------------------
@@ -11,13 +11,20 @@ class CmdMap:
         self._help_info = []
 
     # --------------------
-    def add_cmd(self, cmd, cmd_fn, desc):
+    def add_cmd(self, cmd, cmd_fn, desc, prereqs=None):
         if self.is_registered(cmd):
             svc.log.warn(f'command already registered: {cmd}, skipping')
             return
 
-        self._cmd_map[cmd] = cmd_fn
+        self._cmd_map[cmd] = {
+            'fn': cmd_fn,
+            'prereqs': prereqs,
+        }
         self._help_info.append(f'{cmd: <20}: {desc}')
+
+        if not prereqs:
+            # all done
+            return
 
     # --------------------
     @property
@@ -40,10 +47,18 @@ class CmdMap:
     # --------------------
     def get_fn(self, cmd):
         if not self.is_registered(cmd):
-            svc.log.err(f'unknown command: {cmd}')
+            svc.log.err(f'get_fn: unknown command: {cmd}')
             return None
 
-        return self._cmd_map[cmd]
+        return self._cmd_map[cmd]['fn']
+
+    # --------------------
+    def get_prereqs(self, cmd):
+        if not self.is_registered(cmd):
+            svc.log.err(f'get_prereqs: unknown command: {cmd}')
+            return None
+
+        return self._cmd_map[cmd]['prereqs']
 
     # --------------------
     def print_help(self, prefix=''):

@@ -1,17 +1,17 @@
-from src.py_runner_base.svc import svc
+from .svc import svc
 
 
 # --------------------
 class Task2:
     # --------------------
-    def __init__(self ):
-        self._base = None
+    def __init__(self):
+        self._runner = None
 
     # --------------------
-    def register(self, runner_base):
-        runner_base.add_cmd('task2a', self._run_step_a, 'run task2 step-a')
-        runner_base.add_cmd('task2b', self._run_step_b, 'run task2 step-b')
-        self._base = runner_base
+    def register(self, runner):
+        self._runner = runner
+        self._runner.add_cmd('task2a', self._run_step_a, 'run task2 step-a')
+        self._runner.add_cmd('task2b', self._run_step_b, 'run task2 step-b', prereqs=['task2a'])
 
     # --------------------
     def _run_step_a(self):

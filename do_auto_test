@@ -1,0 +1,37 @@
+#! /usr/bin/env bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+# ---- Main
+tag="do_auto_test"
+
+cmn_main_setup "$tag"
+cmn_run_setup
+# cmn_clean_out ver
+cmn_gen_files 'gen_constants' ''
+
+echo | cmn_tee
+echo "==== check1  =============================" | cmn_tee
+$pyexe sample/main.py | cmn_tee
+cmn_check_rc 'check1'
+
+echo | cmn_tee
+echo "==== check2  =============================" | cmn_tee
+$pyexe sample/main.py task1 task2a task2b task3 abc | cmn_tee
+cmn_check_rc 'check2'
+
+echo | cmn_tee
+echo "==== check3  =============================" | cmn_tee
+$pyexe sample/main.py task1 | cmn_tee
+cmn_check_rc 'check3'
+
+echo | cmn_tee
+echo "==== check4  =============================" | cmn_tee
+$pyexe sample/main.py -n task2a | cmn_tee
+cmn_check_rc 'check3'
+
+# cmn_version_info
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"
