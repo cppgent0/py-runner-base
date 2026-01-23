@@ -1,0 +1,27 @@
+#! /usr/bin/env bash
+
+pyexe="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+# run it
+function run_it() {
+  $pyexe sample/main.py "$@" | cmn_tee
+  cmn_check_rc 'run_it'
+}
+
+# --------------------
+# ---- Main
+tag="doit"
+
+cmn_main_setup "$tag"
+cmn_run_setup
+cmn_clean_out ver
+cmn_gen_files 'gen_constants' ''
+
+run_it "$@"
+
+cmn_version_info
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"
