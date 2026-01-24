@@ -26,6 +26,7 @@ class ToolboxApp:
 
     # -------------------
     def run(self):
+        #
         self._runner.get_cli_info()
         if svc.rc != 0:
             return

@@ -37,6 +37,8 @@ tag="do_ver"
 
 # run tests
 cmn_main_setup "$tag"
+cmn_unimplemented
+
 # clear out coverage
 cmn_run_setup
 cmn_clean_out ver

@@ -30,7 +30,12 @@ cmn_check_rc 'check3'
 echo | cmn_tee
 echo "==== check4  =============================" | cmn_tee
 $pyexe sample/main.py -n task2a | cmn_tee
-cmn_check_rc 'check3'
+cmn_check_rc 'check4'
+
+echo | cmn_tee
+echo "==== check5  =============================" | cmn_tee
+$pyexe sample/main.py -n task4 task3 | cmn_tee
+cmn_check_rc 'check5'
 
 # cmn_version_info
 cmn_log_overall "$tag"

@@ -9,17 +9,19 @@ from .svc import svc
 
 
 # -------------------
-## parent class for toolbox, holds all commands and common data
-class RunnerBase(CmdMap):
+## parent class, holds all commands and common data
+class RunnerBase:
     # -------------------
     def __init__(self):
         super().__init__()
+        self._cmd_map = CmdMap()
         self._cmds = []
         self._args = []
         self._dry_run = False
+        self._pfx = 'py-runner-base'
 
     # -------------------
-    def init_runner_base(self, logger=None):
+    def init_runner_base(self, logger=None, prefix=None):
         if logger is None:
             svc.log = FalconLogger(mode='immediate')
             svc.log.set_format('prefix')
@@ -27,6 +29,13 @@ class RunnerBase(CmdMap):
             svc.log = logger
         # uncomment to test log setup
         # print(f'runner: svc.whoami: {svc.whoami} {svc.log}')
+
+        if prefix is not None:
+            self._pfx = prefix
+
+    # -------------------
+    def add_cmd(self, cmd, cmd_fn, desc, prereqs=None):
+        self._cmd_map.add_cmd(cmd, cmd_fn, desc, prereqs)
 
     # -------------------
     def register(self, new_tasks):
@@ -62,12 +71,7 @@ class RunnerBase(CmdMap):
     def run_all(self):
         self._add_prereqs()
 
-        # TODO sort the cmds in some order?
-        # - sort alphabetically
-        # - sort by some other value; how to add this to the cmd list?
-
-        # svc.log.dbg(f'cmds: {self._cmds}')
-        for cmd in self._cmds:
+        for cmd in self._cmd_map.sorted_cmds(self._cmds):
             # svc.log.dbg(f'curr_cmd: {cmd}')
             self.run_cmd(cmd)
 
@@ -88,7 +92,7 @@ class RunnerBase(CmdMap):
     # -------------------
     def _add_prereqs_for(self, cmd, new_cmds):
         errs = 0
-        prereqs = self.get_prereqs(cmd)
+        prereqs = self._cmd_map.get_prereqs(cmd)
         if prereqs is None:
             return errs
 
@@ -98,7 +102,7 @@ class RunnerBase(CmdMap):
             prereqs = [prereqs]
         for prereq in prereqs:
             # svc.log.dbg(f'add_prereqs: prereq: {prereq}')
-            if not self.is_registered(prereq):
+            if not self._cmd_map.is_registered(prereq):
                 errs += 1
                 # TODO check if there is a case where the user wants the ability to specify a future cmd
                 svc.log.err(f'prereq is not registered yet: {prereq}')
@@ -114,19 +118,21 @@ class RunnerBase(CmdMap):
     # -------------------
     ## run the given command
     #
-    # @param name   the cmd name
+    # @param cmd_name   the cmd name
     # @return errs
-    def run_cmd(self, name):
+    def run_cmd(self, cmd_name):
         errs = 0
-        # TODO make the pfx a param to this class
-        if not self.check_valid_cmd('toolbox', name):
+        if not self._cmd_map.check_valid_cmd(self._pfx, cmd_name):
             errs += 1
             return errs
 
+        # TODO call get_cli_info to ensure args are okay for this command
+        #    pass the current command into get_cli_info()
+
         if self.dry_run:
-            svc.log.line(f'dry_run cmd: {name}')
+            svc.log.line(f'dry_run cmd: {cmd_name}')
         else:
-            fn = self.get_fn(name)
+            fn = self._cmd_map.get_fn(cmd_name)
             errs += fn()
         return errs
 
@@ -159,7 +165,7 @@ class RunnerBase(CmdMap):
                 self._dry_run = True
                 continue
 
-            if self.is_registered(arg):
+            if self._cmd_map.is_registered(arg):
                 self._cmds.append(arg)
                 continue
 
@@ -187,9 +193,9 @@ class RunnerBase(CmdMap):
 
     # -------------------
     def report_err_msg(self):
-        svc.log.line(f'py-runner-base: v{Constants.version}')
+        svc.log.line(f'{self._pfx}: v{Constants.version}')
         svc.log.line('Choose one of these:')
-        self.print_help(prefix='        ')
+        self._cmd_map.print_help(prefix='        ')
 
     # -------------------
     def nothing_chosen(self):
