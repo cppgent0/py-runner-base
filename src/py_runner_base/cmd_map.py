@@ -51,28 +51,29 @@ class CmdMap:
 
     # --------------------
     def sorted_cmds(self, entered_cmds=None):
+        cmds_to_do = None
         if entered_cmds is None:
             if self._sort_order == 'alpha':
-                return sorted(self._cmd_map.keys())
+                cmds_to_do = sorted(self._cmd_map.keys())
             if self._sort_order == 'index':
-                return sorted(self._cmd_map.keys(), key=lambda cmdx: self._cmd_map[cmdx]['sort_idx'])
+                cmds_to_do = sorted(self._cmd_map.keys(), key=lambda cmdx: self._cmd_map[cmdx]['sort_idx'])
             if self._sort_order in ['created', 'entered']:
-                return list(self._cmd_map.keys())
+                cmds_to_do = list(self._cmd_map.keys())
         else:
             if self._sort_order == 'alpha':
-                return sorted(entered_cmds)
+                cmds_to_do = sorted(entered_cmds)
             if self._sort_order == 'index':
-                return sorted(entered_cmds, key=lambda cmdx: self._cmd_map[cmdx]['sort_idx'])
+                cmds_to_do = sorted(entered_cmds, key=lambda cmdx: self._cmd_map[cmdx]['sort_idx'])
             if self._sort_order == 'entered':
-                return entered_cmds
+                cmds_to_do = entered_cmds
             if self._sort_order == 'created':
                 cmds_to_do = []
                 for cmd in list(self._cmd_map.keys()):
                     if cmd in entered_cmds:
                         cmds_to_do.append(cmd)
-                return cmds_to_do
-
-        raise RuntimeError(f'invalid sort order: {self._sort_order}')
+        if cmds_to_do is None:
+            raise RuntimeError(f'invalid sort order: {self._sort_order}')
+        return cmds_to_do
 
     # --------------------
     def is_registered(self, cmd):
@@ -83,6 +84,7 @@ class CmdMap:
         if self.is_registered(cmd):
             return True
 
+        svc.rc += 1
         svc.log.raw(f'{pfx}: unknown command:', cmd)
         self.print_help('   ')
         return False
@@ -90,6 +92,7 @@ class CmdMap:
     # --------------------
     def get_fn(self, cmd):
         if not self.is_registered(cmd):
+            svc.rc += 1
             svc.log.err(f'get_fn: unknown command: {cmd}')
             return None
 
@@ -98,6 +101,7 @@ class CmdMap:
     # --------------------
     def get_prereqs(self, cmd):
         if not self.is_registered(cmd):
+            svc.rc += 1
             svc.log.err(f'get_prereqs: unknown command: {cmd}')
             return None
 
@@ -106,6 +110,6 @@ class CmdMap:
     # --------------------
     def print_help(self, prefix=''):
         for cmd in self.sorted_cmds():
-            help = self._cmd_map[cmd]['help']
-            line = f'{cmd: <20}: {help}'
+            help_str = self._cmd_map[cmd]['help']
+            line = f'{cmd: <20}: {help_str}'
             svc.log.raw(f'{prefix}{line}')

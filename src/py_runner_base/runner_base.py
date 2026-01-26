@@ -21,8 +21,13 @@ class RunnerBase:
         self._pfx = 'py-runner-base'
 
     # -------------------
+    @property
+    def rc(self):
+        return svc.rc
+
+    # -------------------
     def init_runner_base(self, logger=None, prefix=None):
-        if logger is None:
+        if logger is None:  # pragma: no cover  UTs set the logger
             svc.log = FalconLogger(mode='immediate')
             svc.log.set_format('prefix')
         else:
@@ -30,12 +35,12 @@ class RunnerBase:
         # uncomment to test log setup
         # print(f'runner: svc.whoami: {svc.whoami} {svc.log}')
 
-        if prefix is not None:
+        if prefix is not None:  # pragma: no cover  UTs set the prefix
             self._pfx = prefix
 
     # -------------------
-    def add_cmd(self, cmd, cmd_fn, desc, prereqs=None):
-        self._cmd_map.add_cmd(cmd, cmd_fn, desc, prereqs)
+    def add_cmd(self, cmd, cmd_fn, desc, prereqs=None, sort_idx=0):
+        self._cmd_map.add_cmd(cmd, cmd_fn, desc, prereqs, sort_idx)
 
     # -------------------
     def register(self, new_tasks):
@@ -45,6 +50,7 @@ class RunnerBase:
         elif inspect.isclass(new_tasks):
             self._register_task(new_tasks)
         else:
+            svc.rc += 1
             raise TypeError(f'register expects a tuple or list or a single class, actual: {type(new_tasks)}')
 
     # -------------------
@@ -53,23 +59,28 @@ class RunnerBase:
             inst = clazz()
         except TypeError as excp:
             svc.log.err(f'failed to instantiate class: {clazz.__name__}')
-            svc.log.exception(excp)
+            svc.log.exception(excp, max_lines=1)
+            svc.rc += 1
             return
 
         if not hasattr(inst, 'register'):
             svc.log.err(f'task class is missing function register(): {inst.__class__.__name__}')
+            svc.rc += 1
             return
 
         # It exists, but is it a function?
         if not callable(inst.register):
             svc.log.err(f'task class register() is not callable: {inst.__class__.__name__}')
+            svc.rc += 1
             return
 
         inst.register(self)
 
     # -------------------
     def run_all(self):
-        self._add_prereqs()
+        if svc.rc > 0:
+            svc.log.err(f'{self._pfx}: rc={svc.rc}, cannot run')
+            return
 
         for cmd in self._cmd_map.sorted_cmds(self._cmds):
             # svc.log.dbg(f'curr_cmd: {cmd}')
@@ -106,6 +117,7 @@ class RunnerBase:
                 errs += 1
                 # TODO check if there is a case where the user wants the ability to specify a future cmd
                 svc.log.err(f'prereq is not registered yet: {prereq}')
+                svc.rc += 1
                 continue
 
             # if it's missing, so add it
@@ -138,6 +150,16 @@ class RunnerBase:
 
     # --------------------
     @property
+    def sort_order(self):
+        return self._cmd_map.sort_order
+
+    # --------------------
+    @sort_order.setter
+    def sort_order(self, new_sort_order):
+        self._cmd_map.sort_order = new_sort_order
+
+    # --------------------
+    @property
     def cmds(self):
         return self._cmds
 
@@ -152,8 +174,11 @@ class RunnerBase:
         return self._dry_run
 
     # -------------------
-    def get_cli_info(self):  # pylint: disable=too-many-branches, too-many-statements
-        ok = True
+    def delete_cmd(self, cmd_name):
+        self._cmds.remove(cmd_name)
+
+    # -------------------
+    def get_cli_info(self):
         show_err_msg = False
 
         self._args = []
@@ -172,6 +197,7 @@ class RunnerBase:
             ok = self.handle_unknown_arg(arg)
             if not ok:
                 show_err_msg = True
+                svc.rc += 1
                 break
 
         # uncomment to debug
@@ -182,9 +208,10 @@ class RunnerBase:
 
         if show_err_msg:
             self.report_err_msg()
-
-        # svc.log.dbg(f'args: {self._args}')
-        return ok
+        else:
+            # at this point: the cmds to run are set
+            # add any prereqs based on the current chosen commands
+            self._add_prereqs()
 
     # -------------------
     def handle_unknown_arg(self, _arg):

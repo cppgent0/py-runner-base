@@ -1,3 +1,6 @@
+import sys
+
+from sample.svc import svc
 from sample.toolbox_app import ToolboxApp
 
 
@@ -6,6 +9,7 @@ from sample.toolbox_app import ToolboxApp
 def main():
     app = ToolboxApp()
     app.run()
+    sys.exit(svc.rc)
 
 
 # --------------------
