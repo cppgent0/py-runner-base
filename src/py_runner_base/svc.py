@@ -1,7 +1,6 @@
 # -------------------
+## holds various singletons needed for RunnerBase and other classes
 class SingletonServices:  # pylint: disable=too-few-public-methods
-    whoami = 'runner_base'
-
     ## return code
     rc = 0
 
