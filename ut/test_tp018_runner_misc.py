@@ -98,6 +98,7 @@ class TestTp018RunnerMisc(unittest.TestCase):
         self.mut.sort_order = 'entered'
         self.mut.register(self.TaskPass)
         self.mut.register(self.TaskFail)
+        self.assertFalse(self.mut.dry_run)
 
         mut_svc.rc = 0
         svc.log.ut_clear()
@@ -142,6 +143,7 @@ class TestTp018RunnerMisc(unittest.TestCase):
         self.mut.get_cli_info()
         self.mut.run_all()
         self.assertEqual(0, mut_svc.rc)
+        self.assertTrue(self.mut.dry_run)
         self.assertEqual(1, len(svc.log.ut_lines))
         self.assertEqual('dry_run cmd: taskfail', svc.log.ut_lines[0])
 
