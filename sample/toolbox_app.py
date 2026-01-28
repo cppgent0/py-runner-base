@@ -3,7 +3,7 @@ from .task1 import Task1
 from .task2 import Task2
 from .task3 import Task3
 from .task4 import Task4
-from .task_runner import TaskRunner
+from .toolbox_runner import ToolboxRunner
 
 
 # -------------------
@@ -12,7 +12,7 @@ class ToolboxApp:
     def __init__(self):
         svc.init()
 
-        self._runner = TaskRunner()
+        self._runner = ToolboxRunner()
 
         # build toolbox from the base and the mixins wanted
         tasks = (

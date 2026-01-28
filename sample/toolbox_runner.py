@@ -3,7 +3,7 @@ from .svc import svc
 
 
 # -------------------
-class TaskRunner(RunnerBase):
+class ToolboxRunner(RunnerBase):
     # -------------------
     def __init__(self):
         super().__init__()
