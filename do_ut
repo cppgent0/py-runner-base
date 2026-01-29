@@ -29,6 +29,7 @@ tag="do_ut"
 # run tests
 cmn_main_setup "$tag"
 
+# proj ok:
 cmn_run_setup
 cmn_set_pythonpath
 cmn_gen_files 'gen_constants' ''
