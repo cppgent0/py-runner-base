@@ -1,8 +1,8 @@
 import unittest
 
 import pytest
-
 from helper import helper_init, svc
+
 from src.py_runner_base.cmd_map import CmdMap
 
 
@@ -164,15 +164,14 @@ class TestTp001CmdMapSort(unittest.TestCase):
     def test_tp001_cmdmap_sort_invalid(self):
         with pytest.raises(ValueError) as excp:
             self.mut.sort_order = 'bad1'
-        self.assertEqual("invalid choice: bad1, must be one of: ['created', 'entered', 'alpha', 'index']",
-                         str(excp.value))
+        self.assertEqual("invalid choice: bad1, must be one of: ['created', 'entered', 'alpha', 'index']", str(excp.value))
 
         with pytest.raises(RuntimeError) as excp:
             self.mut._sort_order = 'bad2'  # pylint: disable=protected-access
             self.mut.sorted_cmds(['task4', 'task2', 'task3'])
-        self.assertEqual("invalid sort order: bad2", str(excp.value))
+        self.assertEqual('invalid sort order: bad2', str(excp.value))
 
         with pytest.raises(RuntimeError) as excp:
             self.mut._sort_order = 'bad3'  # pylint: disable=protected-access
             self.mut.sorted_cmds()
-        self.assertEqual("invalid sort order: bad3", str(excp.value))
+        self.assertEqual('invalid sort order: bad3', str(excp.value))

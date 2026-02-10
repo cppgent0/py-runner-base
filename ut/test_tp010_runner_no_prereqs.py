@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from helper import helper_init, svc
+
 from src.py_runner_base.runner_base import RunnerBase
 
 
@@ -84,7 +85,10 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         self.mut.report_err_msg()
         # check help order is the sort order:
         self.assertEqual(6, len(svc.log.ut_lines))
-        self.assertRegex(svc.log.ut_lines[0], r'ut:\s+v', )
+        self.assertRegex(
+            svc.log.ut_lines[0],
+            r'ut:\s+v',
+        )
         self.assertEqual('Choose one of these:', svc.log.ut_lines[1])
         self.assertEqual('        taskc               : taskc', svc.log.ut_lines[2])
         self.assertEqual('        taska               : taska', svc.log.ut_lines[3])
@@ -129,7 +133,10 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         self.mut.report_err_msg()
         # check help order is the created order
         self.assertEqual(6, len(svc.log.ut_lines))
-        self.assertRegex(svc.log.ut_lines[0], r'ut:\s+v', )
+        self.assertRegex(
+            svc.log.ut_lines[0],
+            r'ut:\s+v',
+        )
         self.assertEqual('Choose one of these:', svc.log.ut_lines[1])
         self.assertEqual('        taskc               : taskc', svc.log.ut_lines[2])
         self.assertEqual('        taska               : taska', svc.log.ut_lines[3])
@@ -174,7 +181,10 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         self.mut.report_err_msg()
         # check help order is the sort order:
         self.assertEqual(6, len(svc.log.ut_lines))
-        self.assertRegex(svc.log.ut_lines[0], r'ut:\s+v', )
+        self.assertRegex(
+            svc.log.ut_lines[0],
+            r'ut:\s+v',
+        )
         self.assertEqual('Choose one of these:', svc.log.ut_lines[1])
         self.assertEqual('        taska               : taska', svc.log.ut_lines[2])
         self.assertEqual('        taskb               : taskb', svc.log.ut_lines[3])
@@ -219,7 +229,10 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         self.mut.report_err_msg()
         # check help order is the sort order:
         self.assertEqual(6, len(svc.log.ut_lines))
-        self.assertRegex(svc.log.ut_lines[0], r'ut:\s+v', )
+        self.assertRegex(
+            svc.log.ut_lines[0],
+            r'ut:\s+v',
+        )
         self.assertEqual('Choose one of these:', svc.log.ut_lines[1])
         self.assertEqual('        taskc               : taskc', svc.log.ut_lines[2])
         self.assertEqual('        taskd               : taskd', svc.log.ut_lines[3])

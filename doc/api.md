@@ -1,4 +1,4 @@
-## API
+## API Usage
 
 Typically three classes are needed:
 
@@ -184,4 +184,3 @@ class ToolboxRunner(RunnerBase):
 
 * delete the given command from the list of commands to run
     * cmd_name - the cmd to remove
-

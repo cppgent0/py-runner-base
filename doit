@@ -5,8 +5,9 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run it
+# shellcheck disable=2329
 function run_it() {
-  $pyexe sample/main.py "$@" | cmn_tee
+  "$pyexe" sample/main.py "$@" | cmn_tee
   cmn_check_rc 'run_it'
 }
 
@@ -24,4 +25,4 @@ run_it "$@"
 cmn_version_info
 
 cmn_log_overall "$tag"
-exit "${OVERALLRC}"
+exit "$OVERALLRC"

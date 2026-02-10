@@ -1,8 +1,8 @@
 import unittest
 
 import pytest
-
 from helper import helper_init, svc
+
 from src.py_runner_base.runner_base import RunnerBase
 from src.py_runner_base.svc import svc as mut_svc
 
@@ -71,8 +71,7 @@ class TestTp019RunnerBadTasks(unittest.TestCase):
         mut_svc.rc = 0
         with pytest.raises(TypeError) as excp:
             self.mut.register('bad_class')
-        self.assertEqual('register expects a tuple or list or a single class, actual: <class \'str\'>',
-                         str(excp.value))
+        self.assertEqual("register expects a tuple or list or a single class, actual: <class 'str'>", str(excp.value))
         self.assertEqual(1, mut_svc.rc)
 
         # bad class: register is not a function

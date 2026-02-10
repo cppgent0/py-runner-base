@@ -4,88 +4,85 @@
 
 Run the following in order:
 
-<ol>
-<li><b>ensure xplat_utils is installed</b></li>
+1. **ensure xplat_utils is installed**
 
-The first time after cloning this project, run:
+    The first time after cloning this project, run:
 
-```bash
-# note: any changes done in xplat_utils will be deleted
-# only do once!
-./do_subm_update full
-```
+    ```bash
+    # note: any changes done in xplat_utils will be deleted
+    # only do once!
+    ./do_subm_update full
+    ```
 
-If there is an update to xplat_utils, use:
+    If there is an update to xplat_utils, use:
 
-```bash
-./do_subm_update
-```
+    ```bash
+    ./do_subm_update
+    ```
 
-<li><b>remove out directory</b></li>
+1. **remove out directory**
 
-This step ensures the output directory has no stale data in it.
+    This step ensures the output directory has no stale data in it.
 
-```bash
-./do_clean full   # to clean out venv and pycaches
-./do_clean
-```
+    ```bash
+    ./do_clean full   # to clean out venv and pycaches
+    ./do_clean
+    ```
 
-<br/><li><b>run do_install</b></li>
+1. **run do_install**
 
-This step ensures additional utilities and python modules are installed correctly
+    This step ensures additional utilities and python modules are installed correctly
 
-```bash
-./do_install full      # do this once and then periodically
-./do_install
-```
+    ```bash
+    ./do_install full      # do this once and then periodically
+    ./do_install
+    ```
 
-* **Expected**: no warnings or errors
+   * **Expected**: no warnings or errors
 
-<br/><li><b>run doxygen</b></li>
+1. **run doxygen**
 
-This step generates the low-level documentation
+    This step generates the low-level documentation
 
-```bash
-./do_doc
-./do_check  # check Doxyfile content
-```
+    ```bash
+    ./do_doc
+    ./do_check  # check Doxyfile content
+    ```
 
-* **Expected**: out/doxygen.txt is empty, has no warnings or errors
-* **Expected**: the out/(project-name).pdf contains full low-level documentation
+    * **Expected**: out/doxygen.txt is empty, has no warnings or errors
+    * **Expected**: the out/(project-name).pdf contains full low-level documentation
 
-<br/><li><b>run static analysis</b></li>
+1. **run static analysis**
 
-This step runs various static analysis tests
+    This step runs various static analysis tests
 
-```bash
-./do_lint
-```
+    ```bash
+    ./do_lint
+    ```
 
-* **Expected**: no warnings or errors
+    * **Expected**: no warnings or errors
 
-<br/><li><b>run the project</b></li>
+1. **run the project**
 
-This step ensures the app runs correctly
+    This step ensures the app runs correctly
 
-```bash
-./doit
-```
+    ```bash
+    ./doit
+    ```
 
-* **Expected**: no failures or other warnings, PASSED only
+    * **Expected**: no failures or other warnings, PASSED only
 
-<br/><li><b>run verification</b></li>
+1. **run verification**
 
-```bash
-./do_ver   # must be done first to clear coverage
-./do_ut
-```
+    ```bash
+    ./do_ver   # must be done first to clear coverage
+    ./do_ut
+    ```
 
-* **Expected**: out/ver/summary.pdf shows all requirements tested and passed
-* **Expected**: out/ver directory is created
-* **Expected**: out/coverage/index.html shows high coverage, typically 95% or better
+    * **Expected**: out/ver/summary.pdf shows all requirements tested and passed
+    * **Expected**: out/ver directory is created
+    * **Expected**: out/coverage/index.html shows high coverage, typically 95% or better
 
-<br/><li><b>repeat these steps on the other OS platforms</b></li>
+1. **repeat these steps on the other OS platforms**
 
-* **Expected**: all OS platforms should behave the same
-
-</ol>
+    * **Expected**: all OS platforms should behave the same
