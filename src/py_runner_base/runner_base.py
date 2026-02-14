@@ -117,7 +117,8 @@ class RunnerBase:
         for cmd in self._cmd_map.sorted_cmds(self._cmds):
             # svc.log.dbg(f'curr_cmd: {cmd}')
             # TODO add a mode to end if run_cmd returns non-zero
-            self.run_cmd(cmd)
+            svc.rc += self.run_cmd(cmd)
+        return svc.rc
 
     # -------------------
     ## adds any prerequisite cmds specified by the registered command.
