@@ -112,7 +112,7 @@ class RunnerBase:
     def run_all(self):
         if svc.rc > 0:
             svc.log.err(f'{self._pfx}: rc={svc.rc}, cannot run')
-            return
+            return svc.rc
 
         for cmd in self._cmd_map.sorted_cmds(self._cmds):
             # svc.log.dbg(f'curr_cmd: {cmd}')
