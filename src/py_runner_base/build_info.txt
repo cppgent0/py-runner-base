@@ -2,12 +2,10 @@
     python_version = '3.12.3'
     os_name = 'nt:msys2'
     version = '1.1.0'
-    git_sha = '13fe36073fad7a6cc8236e4f84e6b1a00f826791'
+    git_sha = '2f2cc54c0e9a0297d3fc79ce9caa1a3f44fae8b5'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .vscode/settings.json',
-        'M  tools/zpm',
-        '?? src/py_runner_base/build_info.txt',
+        ' M src/py_runner_base/build_info.txt',
     ]
     git_unpushed = [
     ]
