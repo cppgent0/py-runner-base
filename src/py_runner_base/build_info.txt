@@ -2,17 +2,10 @@
     python_version = '3.12.3'
     os_name = 'nt:msys2'
     version = '1.1.0'
-    git_sha = '198849927936ef97771a16798bf3f6d53b31f38d'
+    git_sha = 'ec8ac149bdef3a26762230035c4245128e5f421e'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .vscode/c_cpp_properties.json',
-        'MM src/py_runner_base/build_info.txt',
-        ' D tools/install/do_install_macos',
-        ' D tools/install/do_install_msys2',
-        ' D tools/install/do_install_ubu',
-        ' M tools/install/zpm_install_extra_macos',
-        ' M tools/install/zpm_install_extra_msys2',
-        ' M tools/install/zpm_install_extra_ubu',
+        ' M src/py_runner_base/build_info.txt',
     ]
     git_unpushed = [
     ]
