@@ -125,6 +125,26 @@ class RunnerBase:
         return svc.rc
 
     # -------------------
+    ## run the given command
+    #
+    # @param cmd_name   the cmd name
+    # @return errs
+    def run_cmd(self, cmd_name):
+        # don't use svc.rc in this function
+        # the caller's functions will run to completion
+        errs = 0
+        if not self._cmd_map.check_valid_cmd(self._pfx, cmd_name):
+            errs += 1
+            return errs
+
+        if self._dry_run:
+            svc.log.line(f'dry_run cmd: {cmd_name}')
+        else:
+            fn = self._cmd_map.get_fn(cmd_name)
+            errs += fn()
+        return errs
+
+    # -------------------
     ## adds any prerequisite cmds specified by the registered command.
     # The cmds property will return the new set of commands
     # @return None.
@@ -172,29 +192,6 @@ class RunnerBase:
                 new_cmds.insert(0, prereq)
                 self._add_prereqs_for(prereq, new_cmds)
 
-        return errs
-
-    # -------------------
-    ## run the given command
-    #
-    # @param cmd_name   the cmd name
-    # @return errs
-    def run_cmd(self, cmd_name):
-        # don't use svc.rc in this function
-        # the caller's functions will run to completion
-        errs = 0
-        if not self._cmd_map.check_valid_cmd(self._pfx, cmd_name):
-            errs += 1
-            return errs
-
-        # TODO call get_cli_info to ensure args are okay for this command
-        #    pass the current command into get_cli_info()
-
-        if self._dry_run:
-            svc.log.line(f'dry_run cmd: {cmd_name}')
-        else:
-            fn = self._cmd_map.get_fn(cmd_name)
-            errs += fn()
         return errs
 
     # --------------------
