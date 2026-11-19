@@ -88,12 +88,12 @@ class TestTp011RunnerPrereqs(unittest.TestCase):
         # get CLI info
         self.assertTrue(self.mut.nothing_chosen())
         self.assertEqual([], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
         self.mut.get_cli_info()
         self.assertFalse(self.mut.nothing_chosen())
         # check prereqs automatically added
         self.assertEqual(['taskd', 'taska'], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
 
         self.mut.run_all()
         self.assertEqual(2, len(svc.log.ut_lines))

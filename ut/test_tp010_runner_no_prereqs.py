@@ -103,11 +103,11 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         # get CLI info
         self.assertTrue(self.mut.nothing_chosen())
         self.assertEqual([], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
         self.mut.get_cli_info()
         self.assertFalse(self.mut.nothing_chosen())
         self.assertEqual(['taska', 'taskb', 'taskc', 'taskd'], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
 
         # sort order is: created
         # check run order is the sort order:
@@ -151,11 +151,11 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         # get CLI info
         self.assertTrue(self.mut.nothing_chosen())
         self.assertEqual([], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
         self.mut.get_cli_info()
         self.assertFalse(self.mut.nothing_chosen())
         self.assertEqual(['taskd', 'taskb', 'taska', 'taskc'], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
 
         # sort order is: entered
         # check run order is the sort order:
@@ -199,11 +199,11 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         # get CLI info
         self.assertTrue(self.mut.nothing_chosen())
         self.assertEqual([], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
         self.mut.get_cli_info()
         self.assertFalse(self.mut.nothing_chosen())
         self.assertEqual(['taskd', 'taskb', 'taska', 'taskc'], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
 
         # sort order is: alphabetic
         # check run order is the sort order:
@@ -247,11 +247,11 @@ class TestTp010RunnerNoPrereqs(unittest.TestCase):
         # get CLI info
         self.assertTrue(self.mut.nothing_chosen())
         self.assertEqual([], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
         self.mut.get_cli_info()
         self.assertFalse(self.mut.nothing_chosen())
         self.assertEqual(['taskd', 'taskb', 'taska', 'taskc'], self.mut.cmds)
-        self.assertEqual([], self.mut.args)
+        self.assertFalse(vars(self.mut.args))  # is empty
 
         # sort order is: sorting index
         self.assertEqual('index', self.mut.sort_order)

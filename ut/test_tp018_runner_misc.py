@@ -2,6 +2,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
+import pytest
 from helper import helper_init, svc
 
 from src.py_runner_base.runner_base import RunnerBase
@@ -168,3 +169,15 @@ class TestTp018RunnerMisc(unittest.TestCase):
         self.assertEqual(0, mut_svc.rc)
         self.assertEqual(1, len(svc.log.ut_lines))
         self.assertEqual('dry_run cmd: taskpass', svc.log.ut_lines[0])
+
+    # -------------------
+    def test_tp011_runner_run_abort(self):
+        svc.log.ut_clear()
+
+        mut_svc.rc = 0
+        with pytest.raises(SystemExit) as excp:
+            mut_svc.abort('test')
+        self.assertEqual(mut_svc.rc, 1)
+        self.assertEqual(str(excp.value), '1')
+        self.assertEqual(1, len(svc.log.ut_lines))
+        self.assertEqual(svc.log.ut_lines[0], 'ABRT: test')

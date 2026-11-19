@@ -15,9 +15,7 @@ class ToolboxRunner(RunnerBase):
 
     # -------------------
     def handle_unknown_arg(self, arg):
-        # TODO handle difference between cmd and an arg
-        # not a recognized command/task/step so assume it is an arg
-        self._args.append(arg)
+        svc.log.warn(f'unknown arg: "{arg}"')
         return True
 
     # -------------------
