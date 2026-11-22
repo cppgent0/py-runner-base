@@ -5,7 +5,7 @@
 * initialize the base content
 * ```init.init_runner_base(some_logger, prefix)```
     * ```logger```: optional; set the logger instance;
-      defaults to [FalconLogger](https://arrizza.com/falcon-logger)
+      defaults to [FalconLogger](https://arrizza.com/python-falcon-logger.html)
     * ```prefix```: set the prefix to use for any logging
 
 #### handle_unknown_arg
