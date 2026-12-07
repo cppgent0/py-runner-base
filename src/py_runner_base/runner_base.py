@@ -410,7 +410,9 @@ class RunnerBase:
             svc.abort(f'unknown cli type: {self._args_info[arg]["type"]}')
 
         # check if the current argument is already in use
-        if curr_arg in args_so_far:
+        if curr_arg is None:
+            pass
+        elif curr_arg in args_so_far:
             # it's already in use, warn the caller
             svc.log.err(f'args cannot be used more than once: "{curr_arg}"')
         else:
