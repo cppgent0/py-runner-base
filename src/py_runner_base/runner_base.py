@@ -385,6 +385,11 @@ class RunnerBase:
     # @param args_so_far  list of arguments from the CLI; used to find duplicates
     # @return None
     def _is_an_arg(self, arg, curr_cmd, curr_arg, args_so_far):
+        if arg not in self._args_info:
+            svc.log.err(f'arg "{arg}" is not found in args_info: "{arg}", missing "--"?')
+            # not a recognized argument
+            return False, arg
+
         arg_name = arg.lstrip('-').replace('-', '_')
         if not hasattr(self._args, arg_name):
             # not a recognized argument
@@ -429,6 +434,11 @@ class RunnerBase:
     def _is_2nd_value(self, arg, curr_arg):
         if curr_arg is None:
             # there is no current argument, so this is some value; likely an error
+            return False
+
+        if arg not in self._args_info:
+            svc.log.err(f'arg "{arg}" is not found in args_info: "{arg}", missing "--"?')
+            # not a recognized argument
             return False
 
         arg_name = self._args_info[curr_arg]['arg_name']
