@@ -386,7 +386,6 @@ class RunnerBase:
     # @return None
     def _is_an_arg(self, arg, curr_cmd, curr_arg, args_so_far):
         if arg not in self._args_info:
-            svc.log.err(f'arg "{arg}" is not found in args_info: "{arg}", missing "--"?')
             # not a recognized argument
             return False, arg
 
@@ -437,7 +436,6 @@ class RunnerBase:
             return False
 
         if arg not in self._args_info:
-            svc.log.err(f'arg "{arg}" is not found in args_info: "{arg}", missing "--"?')
             # not a recognized argument
             return False
 
